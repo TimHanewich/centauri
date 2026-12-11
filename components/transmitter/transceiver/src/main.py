@@ -17,6 +17,21 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+##### SETTINGS #####
+
+# HC-12
+hc12_uart_bus:int = 1     # the UART bus being used for the HC-12
+hc12_uart_tx:int = 4      # GPIO number of the pico pin that will be used to send data to the HC-12
+hc12_uart_rx:int = 5      # GPIO number of the pico pin that will be used to receive data from the HC-12
+hc12_set:int = 6          # GPIO number of the SET pin used with the HC-12
+
+# Serial connection to PC through USB (CP2102)
+pc_uart_bus:int = 0
+pc_uart_tx:int = 12
+pc_uart_rx:int = 13
+
+####################
+
 import time
 import machine
 from HC12 import HC12
@@ -32,8 +47,8 @@ def ERROR_SEQ() -> None:
         time.sleep(1.0)
 
 # Set up UART interfaces
-uart_hc12 = machine.UART(0, tx=machine.Pin(16), rx=machine.Pin(17), baudrate=9600) # the UART interface to the HC-12
-uart_pc = machine.UART(1, tx=machine.Pin(8), rx=machine.Pin(9), baudrate=115200) # the UART interface directly to the PC (through a CP2102 USB to UART adapter)
+uart_hc12 = machine.UART(hc12_uart_bus, tx=machine.Pin(hc12_uart_tx), rx=machine.Pin(hc12_uart_rx), baudrate=9600) # the UART interface to the HC-12
+uart_pc = machine.UART(pc_uart_bus, tx=machine.Pin(pc_uart_tx), rx=machine.Pin(pc_uart_rx), baudrate=115200) # the UART interface directly to the PC (through a CP2102 USB to UART adapter)
 
 # define sending transceiver message to PC
 def send_tran_msg(msg:str) -> None:
@@ -45,8 +60,7 @@ def send_tran_msg(msg:str) -> None:
 send_tran_msg("online")
 
 # set up HC-12
-set_pin:int = 22
-hc12 = HC12(uart_hc12, set_pin)
+hc12 = HC12(uart_hc12, hc12_set)
 
 # pulse HC-12
 pulsed:bool = False
