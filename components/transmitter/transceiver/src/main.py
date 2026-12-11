@@ -32,11 +32,13 @@ pc_uart_rx:int = 13
 
 ####################
 
+print("Importing modules...")
 import time
 import machine
 from HC12 import HC12
 
 # define LED error sequence
+print("Defining LED error sequence...")
 led = machine.Pin("LED", machine.Pin.OUT)
 led.off() # ensure LED is off while setting up.
 def ERROR_SEQ() -> None:
@@ -47,32 +49,41 @@ def ERROR_SEQ() -> None:
         time.sleep(1.0)
 
 # Set up UART interfaces
+print("Setting up UART interfaces...")
 uart_hc12 = machine.UART(hc12_uart_bus, tx=machine.Pin(hc12_uart_tx), rx=machine.Pin(hc12_uart_rx), baudrate=9600) # the UART interface to the HC-12
 uart_pc = machine.UART(pc_uart_bus, tx=machine.Pin(pc_uart_tx), rx=machine.Pin(pc_uart_rx), baudrate=115200) # the UART interface directly to the PC (through a CP2102 USB to UART adapter)
 
 # define sending transceiver message to PC
+print("Defining tran message routine...")
 def send_tran_msg(msg:str) -> None:
     """Send a transceiver-level message to the PC via USB, flagged as such. Note, this is NOT for sending the normal payload from the drone to the PC. Instead, this is ONLY for sending transceiver-level communication to the PC; messages that originate from this transceiver itself, not the drone (not passing along a message from the drone)."""
     ToSend:str = "TRAN" + msg + "\r\n" # "TRAN" means it is a message from the transceiver... not something we are passing along from the quadcopter
     uart_pc.write(ToSend.encode())
 
 # Send TRAN message to confirm online
+print("Sending 'online' message...")
 send_tran_msg("online")
 
 # set up HC-12
+print("Setting up HC12 interface...")
 hc12 = HC12(uart_hc12, hc12_set)
 
 # pulse HC-12
+print("HC-12 pulse phase.")
 pulsed:bool = False
 for _ in range(5): # attempts
     if not pulsed:
         time.sleep(0.25)
+        print("Pulsing now...")
         pulsed = hc12.pulse
 if not pulsed:
+    print("HC-12 did not pulse!")
     send_tran_msg("HC-12 not confirmed to be connected! Unable to establish communications.")
     ERROR_SEQ()
+print("HC-12 pulsed successfully!")
 
 # Set up operating mode of HC12
+print("Configuring HC-12 operating mode...")
 time.sleep(0.5)
 try:
     hc12.mode = 3 # Set to FU3 (default), general-purpose mode
@@ -81,6 +92,7 @@ except Exception as ex:
     ERROR_SEQ()
 
 # Configure the HC-12: channel
+print("Configuring HC-12 channel...")
 time.sleep(0.5)
 try:
     hc12.channel = 2
@@ -89,6 +101,7 @@ except Exception as ex:
     ERROR_SEQ()
 
 # Configure the HC-12: Transmit power
+print("Configuring HC-12 transmit power...")
 time.sleep(0.5)
 try:
     hc12.power = 8
@@ -97,10 +110,12 @@ except Exception as ex:
     ERROR_SEQ()
 
 # declare buffer of receied bytes
+print("Establishing rx buffers...")
 rxBuffer_fromPC:bytearray = bytearray()       # buffer of all bytes received from PC
 rxBuffer_fromHC12:bytearray = bytearray()     # butfer for bytes received from quadcopter via HC-12
 
 # infinite respond loop
+print("--- NOW OPERATING ---")
 led.on() # turn on LED light
 try:
     while True:
