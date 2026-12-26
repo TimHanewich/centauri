@@ -6,6 +6,8 @@ The Centauri quadcopter was completely designed and developed from the ground up
 **Build Guide**: For a step-by-step walkthrough of assembling the quadcopter, see the [Centauri Quadcopter Build Guide](https://fullstackflight.com/posts/quadcopter-build-guide/).
 
 ## Parts List
+Explore the [Centauri Quadcopter Kit](https://fullstackflight.com/shop/#kits) for components to build your quadcopter, or source the parts yourself. Check the shop for included items and availability.
+
 At the heart of the Centauri quadcopter is the *Centauri Flight Controller Carrier Board*. This is a lightweight PCB that handles all electrical connections between the systems for you, allowing you to focus on the build instead of fighting a wire rats nest!
 
 ![pcb](https://i.imgur.com/3tIb9Us.png)

@@ -7,6 +7,8 @@ Flying the Centauri quadcopter requires a dedicated control interface - and just
 
 **Build Guide**: For a step-by-step walkthrough of building and setting up the transmitter, see the [Centauri Transmitter Build Guide](https://fullstackflight.com/posts/transmitter-build-guide/).
 
+**Kit**: Explore the [Centauri Transmitter Kit](https://fullstackflight.com/shop/#kits) for the electronics and hardware to build the transceiver platform. Check the shop for included items and availability.
+
 ## How it Works
 ![how it works](https://i.imgur.com/TozB5ir.png)
 
