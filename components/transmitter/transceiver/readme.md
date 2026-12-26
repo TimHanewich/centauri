@@ -1,5 +1,5 @@
 # Transceiver Platform
-![transceiver](https://i.imgur.com/AWLlA8g.jpeg)
+![transceiver](https://i.imgur.com/fCdsxCp.jpeg)
 
 The transceiver platform is a USB‑connected support device that bridges the PC running the transmitter program with the quadcopter. Since the PC itself does not include an HC‑12 radio transceiver, this external module provides the necessary hardware to transmit and receive flight data. Communication flows through USB to the platform, which then interfaces with the HC‑12 for wireless exchange with the drone.
 
