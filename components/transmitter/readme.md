@@ -1,11 +1,14 @@
-# The Pilot's Transmitter
-![transmitter](https://i.imgur.com/WHcm26P.jpeg)
+# The Centauri Transmitter: How the Pilot Controls the Drone!
+![transmitter](https://i.imgur.com/fCdsxCp.jpeg)
 
-Flying the Centauri quadcopter requires a dedicated control interface - and just like the frame itself, the controller system is fully custom‑built. It combines familiar hardware with bespoke software and radio communication to deliver real‑time responsiveness.
+Flying the Centauri quadcopter requires a dedicated control interface - and just like the frame itself, the controller system is fully custom‑built. It combines familiar hardware with custom software and radio communication to deliver real‑time responsiveness.
 
-The all-up transmitter is composed of three key components working together to transmit and receive flight data. All three components are depicted below:
+![using transmitter](https://i.imgur.com/cSDDBMY.gif)
 
-![3-part transmitter](https://i.imgur.com/8IjtZIo.png)
+## How it Works
+The all-up transmitter three key components working together to transmit and receive flight data. All three components are depicted below:
+
+![how it works](https://i.imgur.com/TozB5ir.png)
 
 - [**Transceiver Platform**](./transceiver/): A USB‑connected microcontroller paired with an HC‑12 radio module acts as the communication bridge between the PC and the quadcopter, enabling bidirectional data exchange over wireless signals. 
 - [**Python Program**](./PC/): Running on the PC, this program reads the controller inputs, converts them into structured data packets, and transmits them to the quadcopter. It also performs additional tasks, which are explained in later sections.  
