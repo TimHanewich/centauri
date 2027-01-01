@@ -20,14 +20,46 @@
 # this is a lightweight script to re-calibrate all of the motors on the quadcopter.
 # WARNING: DO THIS WITH PROPS OFF!
 
+
+
+
+##### CONFIGURATION #####
+
+# Important!
+# You will be calibrating each ESC, one at a time
+# Set the "motor" variable below to the motor number (1, 2, 3, or 4) that you will be calibrating this time
+# Make sure you calibrate all four motors before moving on!
+
+# 1 = Front Left
+# 2 = Front Right
+# 3 = Rear Left
+# 4 = Rear Right
+
+motor = 1
+
+#########################
+
+
+
+
+
 import machine
 import time
+import sys
+
+# Check errors
+if motor not in [1,2,3,4]:
+    print("You must set `motor` variable to 1, 2, 3, or 4. You have it set to " + str(motor))
+    print("Quitting script...")
+    sys.exit()
 
 # set up led
 led = machine.Pin("LED", machine.Pin.OUT)
 
-# Set up var
-gpio_motor:int = 20
+# Map motor to GPIO on Pico
+print("Calibrating ESC for motor " + str(motor))
+gpio_motor:int = {1:20, 2:21, 3:19, 4:22}[motor]
+print("GPIO: " + str(gpio_motor)) 
 
 # Set up on 100% throttle
 print("Arming @ 100% throttle...")
